@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Click & Hold CSS Demo</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background: #f4f4f9; 
+            padding: 20px; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .task { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            border: 1px solid #ddd; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 200px; 
+            text-align: center;
+            cursor: pointer;
+            user-select: none; /* Чтобы текст не выделялся при кликах */
+        }
+
+        h3 { font-size: 12px; margin-bottom: 20px; color: #aaa; text-transform: uppercase; }
+
+        /* 1. Цвет */
+        .box-1 { width: 60px; height: 30px; background: #333; transition: 0.3s; border-radius: 4px; }
+        .task:active .box-1 { background: #007aff; }
+
+        /* 2. Увеличение */
+        .box-2 { width: 50px; height: 50px; background: coral; transition: 0.3s; border-radius: 8px; }
+        .task:active .box-2 { transform: scale(1.5); }
+
+        /* 3. Появление текста */
+        .box-3 p { opacity: 0; transition: 0.4s; transform: translateY(10px); }
+        .task:active .box-3 p { opacity: 1; transform: translateY(0); }
+
+        /* 4. Двигающийся блок */
+        .box-4 { width: 30px; height: 30px; background: black; transition: 0.5s; }
+        .task:active .box-4 { transform: translateX(50px); }
+
+        /* 5. Пульсация (начинается при нажатии) */
+        .box-5 { width: 40px; height: 40px; background: crimson; border-radius: 50%; }
+        .task:active .box-5 { animation: pulse 0.8s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+        /* 6. Лоадер (крутится пока держишь) */
+        .loader-6 { width: 30px; height: 30px; border: 3px solid #eee; border-top-color: blue; border-radius: 50%; }
+        .task:active .loader-6 { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 7. Прыжок (анимация один раз или цикл при зажатии) */
+        .box-7 { width: 40px; height: 40px; background: green; transition: 0.3s; }
+        .task:active .box-7 { animation: jump 0.5s infinite alternate; }
+        @keyframes jump { from { transform: translateY(0); } to { transform: translateY(-40px); } }
+
+        /* 8. Подчеркивание */
+        .link-8 { font-weight: bold; position: relative; color: #333; }
+        .link-8::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background: blue; transition: 0.3s; }
+        .task:active .link-8::after { width: 100%; }
+
+        /* 9. Ripple эффект */
+        .btn-9 { padding: 10px 20px; background: #000; color: #fff; border-radius: 4px; overflow: hidden; position: relative; }
+        .btn-9::after { content: ''; position: absolute; top: 50%; left: 50%; width: 100px; height: 100px; background: rgba(255,255,255,0.4); border-radius: 50%; transform: translate(-50%, -50%) scale(0); transition: 0s; }
+        .task:active .btn-9::after { transform: translate(-50%, -50%) scale(2); opacity: 0; transition: 0.6s; }
+
+        /* 10. Слайдер (сдвиг при нажатии) */
+        .slider-10 { width: 100px; height: 60px; overflow: hidden; border: 1px solid #ddd; }
+        .slides-10 { display: flex; width: 200%; transition: 0.5s; }
+        .slide { width: 100px; height: 60px; display: flex; align-items: center; justify-content: center; background: #eee; }
+        .task:active .slides-10 { transform: translateX(-100px); }
+
+        /* 11. Бургер (трансформация) */
+        .burger-11 div { width: 25px; height: 3px; background: black; margin: 4px; transition: 0.3s; }
+        .task:active .line1 { transform: rotate(45deg) translate(5px, 5px); }
+        .task:active .line2 { opacity: 0; }
+        .task:active .line3 { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* 12. Параллакс (сдвиг фона) */
+        .para-12 { width: 100px; height: 60px; background: linear-gradient(royalblue, white); background-size: 100% 200%; transition: 1s; }
+        .task:active .para-12 { background-position: bottom; }
+
+        /* 13. Прелоадер (заполнение) */
+        .pre-13 { width: 100px; height: 6px; background: #eee; position: relative; overflow: hidden; }
+        .pre-13::after { content: ''; position: absolute; left: -100%; width: 100%; height: 100%; background: blue; }
+        .task:active .pre-13::after { left: 0; transition: 2s linear; }
+
+        /* 14. Image Effect */
+        .img-14 { width: 100px; height: 60px; background: url('https://picsum.photos/100/60') center/cover; transition: 0.4s; }
+        .task:active .img-14 { filter: grayscale(1) blur(2px); transform: rotate(5deg); }
+
+    </style>
+</head>
+<body>
+
+    <div class="task"><h3>1. Цвет</h3><div class="box-1"></div></div>
+    <div class="task"><h3>2. Масштаб</h3><div class="box-2"></div></div>
+    <div class="task"><h3>3. Текст</h3><div class="box-3"><p>Нажал!</p></div></div>
+    <div class="task"><h3>4. Движение</h3><div class="box-4"></div></div>
+    <div class="task"><h3>5. Пульс</h3><div class="box-5"></div></div>
+    <div class="task"><h3>6. Лоадер</h3><div class="loader-6"></div></div>
+    <div class="task"><h3>7. Прыжок</h3><div class="box-7"></div></div>
+    <div class="task"><h3>8. Линия</h3><span class="link-8">Press me</span></div>
+    <div class="task"><h3>9. Ripple</h3><div class="btn-9">Hold</div></div>
+    <div class="task"><h3>10. Слайд</h3><div class="slider-10"><div class="slides-10"><div class="slide">1</div><div class="slide">2</div></div></div></div>
+    <div class="task"><h3>11. Бургер</h3><div class="burger-11"><div class="line1"></div><div class="line2"></div><div class="line3"></div></div></div>
+    <div class="task"><h3>12. Параллакс</h3><div class="para-12"></div></div>
+    <div class="task"><h3>13. Прогресс</h3><div class="pre-13"></div></div>
+    <div class="task"><h3>14. Имидж</h3><div class="img-14"></div></div>
+
+</body>
+</html>
